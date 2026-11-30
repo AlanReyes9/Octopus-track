@@ -31,6 +31,10 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgres://octopus:${DB_PASSWORD}@db:5432/octopus
+      # packages/db/src/deploy.ts solo aplica migraciones si encuentra una
+      # URL "directa" (no pooleada); DATABASE_URL por sí sola no basta y el
+      # paso se salta en silencio sin avisar.
+      MIGRATION_DATABASE_URL: postgres://octopus:${DB_PASSWORD}@db:5432/octopus
     depends_on:
       db:
         condition: service_healthy
